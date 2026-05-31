@@ -5,7 +5,7 @@ def insert():
     conn=connect()
     cur=conn.cursor()
     cons="""
-        INSERT INTO d.buildings 
+        INSERT INTO d.parques 
             (description, area,geom)
         VALUES
             (%s,%s,
@@ -13,7 +13,7 @@ def insert():
         RETURNING id
         """
     cur.execute(cons,
-                ['My first building',
+                ['My first parque',
                  100,
                  'POLYGON((0 0, 100 0, 100 100, 0 100, 0 0))',
                  EPSG_CODE

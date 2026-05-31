@@ -1,9 +1,19 @@
 import sys
 
-from buildings.insert import insert as insert_building
-from buildings.select import select as select_building
-from buildings.update import update as update_building
-from buildings.delete import delete as delete_building
+from buildings.insert import insert as insert_parques
+from buildings.select import select as select_parques
+from buildings.update import update as update_parques
+from buildings.delete import delete as delete_parques
+
+from buildings.insert import insert as insert_contenedores
+from buildings.select import select as select_contenedores
+from buildings.update import update as update_contenedores
+from buildings.delete import delete as delete_contenedores
+
+from buildings.insert import insert as insert_carriles_bici
+from buildings.select import select as select_carriles_bici
+from buildings.update import update as update_carriles_bici
+from buildings.delete import delete as delete_carriles_bici
 
 def main():
     # sys.argv[0] es siempre el nombre del archivo (main.py)
@@ -16,34 +26,47 @@ def main():
         sys.exit(0)
 
 
-    if tableName not in ["buildings", "trees", "water"]:
-        print("Error: The available table names are buildings, trees, water")
+    if tableName not in ["parques", "contenedores", "carriles_bici"]:
+        print("Error: The available table names are parques, contenedores, carriles_bici")
         sys.exit(0)
     
     if functionName not in ["insert", "select", "selectAsDict", "update", "delete"]:
         print("Error the available function names are insert, select, delete or update")
         sys.exit(0)
 
-    if tableName == "buildings":
+    if tableName == "parques":
         if functionName=="insert":
-            insert_building()
+            insert_parques()
         elif functionName=="select":
-            select_building()
+            select_parques()
         elif functionName=="selectAsDict":
-            select_building(asDict=True)
+            select_parques(asDict=True)
         elif functionName=="update":
-            update_building()
+            update_parques()
         elif functionName=="delete":
-            delete_building()
-    elif tableName=="trees":
+            delete_parques()
+    elif tableName=="contenedores":
         if functionName=="insert":
-            pass
+            insert_contenedores()
         elif functionName=="select":
-            pass
+            select_contenedores()
+        elif functionName=="selectAsDict":
+            select_contenedores(asDict=True)
         elif functionName=="update":
-            pass
+            update_contenedores()
         elif functionName=="delete":
-            pass
+            delete_contenedores()
+    elif tableName=="carriles_bici":
+        if functionName=="insert":
+            insert_carriles_bici()
+        elif functionName=="select":
+            select_carriles_bici()
+        elif functionName=="selectAsDict":
+            select_carriles_bici(asDict=True)
+        elif functionName=="update":
+            update_carriles_bici()
+        elif functionName=="delete":
+            delete_carriles_bici()
 
 if __name__ == "__main__":
     main()
